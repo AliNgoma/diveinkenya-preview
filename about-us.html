@@ -199,18 +199,25 @@
     el.style.transitionDelay = (i % 4) * 80 + 'ms';
     io ? io.observe(el) : el.classList.add('in');
   });
-  // phone booking bar: shows after the hero, hides when a booking form or the footer is on screen
+  // phone booking bar: shows after the hero while scrolling up, slides away while scrolling down
+  // (so it never covers what is being read), and hides when a booking form or the footer is on screen
   const mbar = document.getElementById('mbar');
   if (mbar) {
     const form = document.querySelector('.cx-aside'), book = document.getElementById('mbarBook');
     if (form) { book.href = '#' + form.id; book.textContent = form.dataset.bar || 'Book a dive'; }
     const inView = new Set();
-    const update = () => mbar.classList.toggle('show', window.scrollY > 420 && inView.size === 0);
+    let lastY = window.scrollY, goingDown = false;
+    const update = () => mbar.classList.toggle('show', window.scrollY > 420 && !goingDown && inView.size === 0);
+    const onScroll = () => {
+      const y = window.scrollY, d = y - lastY;
+      if (Math.abs(d) > 8) { goingDown = d > 0; lastY = y; }   // ignore tiny jitters
+      update();
+    };
     if ('IntersectionObserver' in window) {
       const watch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); update(); });
       [form, document.querySelector('footer')].filter(Boolean).forEach(el => watch.observe(el));
     }
-    update(); window.addEventListener('scroll', update, {passive:true});
+    update(); window.addEventListener('scroll', onScroll, {passive:true});
   }
 // prices: "$520 | € 275" -> one span per currency (the page scripts use this for the sidebar summary)
   function money(p) {

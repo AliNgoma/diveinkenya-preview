@@ -1208,3 +1208,23 @@ footer.sea-foot::before{content:"";display:block;height:4px;background:var(--hor
   /* equipment price lists: smaller rows */
   .rx .menu{padding:20px 18px 10px}
 }
+
+/* ============ NOTE BAR WITH CURRENCY SWITCH: even padding ============ */
+.note-bar.with-cur .wrap{padding:18px 0}
+.note-bar.with-cur .wrap p{padding:0}
+@media (max-width:760px){
+  .page-hero + .note-bar{margin-top:26px}
+  .note-bar.with-cur .wrap{padding:20px 0 22px;gap:16px}
+  .note-bar p{font-size:.95rem;line-height:1.55}
+}
+
+/* ============ COURSES: LEVEL CHIPS ON PHONES ============ */
+@media (max-width:760px){
+  .cx .levels{border-radius:0;border:0;border-bottom:1px solid rgba(22,24,29,.07);padding:0;margin:22px -16px 8px;background:rgba(247,247,247,.94);overflow:visible}
+  .cx .levels .wrap{width:100%;padding:10px 16px;scroll-padding-inline:16px}
+  .cx .levels .chip{padding:.55rem .95rem;font-size:.68rem;letter-spacing:.1em}
+  /* soft fade on whichever side has more chips */
+  .cx .levels .wrap.more-right{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+  .cx .levels .wrap.more-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+  .cx .levels .wrap.more-left.more-right{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+}
