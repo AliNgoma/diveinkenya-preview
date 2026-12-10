@@ -62,7 +62,9 @@
     <!-- ---------- prices ---------- -->
     <div class="cx-main">
 
-      <div class="rx-glance">
+      <nav class="rx-jump" aria-label="On this page"><a href="#options">Options</a><a href="#packages">Packages</a><a href="#hire">Equipment</a><a href="#book">Book</a></nav>
+
+      <div class="rx-glance" id="options">
         <div class="cx-head reveal">
           <p class="eyebrow">PRICES AT A GLANCE</p>
           <h2>Options</h2>
@@ -77,7 +79,7 @@
         </div>
       </div>
 
-      <div class="rx-pk reveal">
+      <div class="rx-pk reveal" id="packages">
         <div class="rx-pk-head">
           <p class="eyebrow">DIVE PACKAGES</p>
           <h2>The more you dive, the more <em>you save</em></h2>
@@ -435,6 +437,13 @@
     location.href = 'mailto:ask-us@diveinkenya.com?subject=' + encodeURIComponent('Dive Booking - ' + pkg.value) + '&body=' + encodeURIComponent(lines.join('\n'));
     form.classList.add('sent');
   });
+
+  // phone jump links: highlight the section in view
+  const jump = [...document.querySelectorAll(".rx-jump a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) jump.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-140px 0px -55% 0px" });
+  ["options", "packages", "hire", "book"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
 </script>
 </body>
 </html>
